@@ -72,6 +72,78 @@
       "label": "圣诞袜",
       "material": "paint",
       "src": "/assets/stickers/winter/stocking.webp"
+    },
+    {
+      "id": "steam-train",
+      "label": "蒸汽火车",
+      "material": "paint",
+      "src": "/assets/stickers/winter/steam-train.webp"
+    },
+    {
+      "id": "ribbon-watch",
+      "label": "丝带怀表",
+      "material": "paint",
+      "src": "/assets/stickers/winter/ribbon-watch.webp"
+    },
+    {
+      "id": "wax-envelope",
+      "label": "火漆信封",
+      "material": "paint",
+      "src": "/assets/stickers/winter/wax-envelope.webp"
+    },
+    {
+      "id": "snowy-peaks",
+      "label": "雪山松树",
+      "material": "paint",
+      "src": "/assets/stickers/winter/snowy-peaks.webp"
+    },
+    {
+      "id": "orange-teacup",
+      "label": "橘茶杯",
+      "material": "paint",
+      "src": "/assets/stickers/winter/orange-teacup.webp"
+    },
+    {
+      "id": "orange-cinnamon",
+      "label": "橙片肉桂",
+      "material": "paint",
+      "src": "/assets/stickers/winter/orange-cinnamon.webp"
+    },
+    {
+      "id": "candleholder",
+      "label": "烛台",
+      "material": "paint",
+      "src": "/assets/stickers/winter/candleholder.webp"
+    },
+    {
+      "id": "orange-blossom",
+      "label": "橙花",
+      "material": "paint",
+      "src": "/assets/stickers/winter/orange-blossom.webp"
+    },
+    {
+      "id": "lighthouse",
+      "label": "灯塔",
+      "material": "paint",
+      "src": "/assets/stickers/winter/lighthouse.webp"
+    },
+    {
+      "id": "seagull",
+      "label": "海鸥",
+      "material": "paint",
+      "src": "/assets/stickers/winter/seagull.webp"
+    },
+    {
+      "id": "aurora-wave",
+      "label": "极光海浪",
+      "material": "paint",
+      "src": "/assets/stickers/winter/aurora-wave.webp"
+    },
+    {
+      "id": "scallop-shell",
+      "label": "金边贝壳",
+      "material": "paint",
+      "src": "/assets/stickers/winter/scallop-shell.webp"
     }
   ]
 }

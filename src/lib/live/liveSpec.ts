@@ -105,6 +105,24 @@ const ACTIVE_LIVE_SPECS = {
     glowTap: [710, 700, 60],
     greet: ["lamp", "scarf"],
   },
+  "snow-night-train": {
+    movers: {},
+    taps: [],
+    glowTap: [293, 727, 52],
+    greet: [],
+  },
+  "orange-christmas-eve": {
+    movers: {},
+    taps: [],
+    glowTap: [376, 410, 48],
+    greet: [],
+  },
+  "aurora-lighthouse": {
+    movers: {},
+    taps: [],
+    glowTap: [343, 356, 52],
+    greet: [],
+  },
 } satisfies Record<ActiveTemplateId, LiveSpec>;
 
 export const LIVE_SPECS: Record<CardTemplateId, LiveSpec> = {

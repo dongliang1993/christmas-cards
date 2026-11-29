@@ -35,6 +35,18 @@ export const STICKER_IDS = [
   "bow",
   "gingerbread",
   "stocking",
+  "steam-train",
+  "ribbon-watch",
+  "wax-envelope",
+  "snowy-peaks",
+  "orange-teacup",
+  "orange-cinnamon",
+  "candleholder",
+  "orange-blossom",
+  "lighthouse",
+  "seagull",
+  "aurora-wave",
+  "scallop-shell",
 ] as const;
 export type StickerId = (typeof STICKER_IDS)[number];
 

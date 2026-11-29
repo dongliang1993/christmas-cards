@@ -1,0 +1,60 @@
+{
+  "base": "/assets/cards/snow-night-train/cover-base.webp",
+  "cover": "/assets/cards/snow-night-train/cover.webp",
+  "size": [
+    940,
+    1316
+  ],
+  "items": [
+    {
+      "id": "train",
+      "src": "/assets/cards/snow-night-train/elements/train.webp",
+      "box": [
+        200,
+        590,
+        575
+      ],
+      "lift": 0.011
+    },
+    {
+      "id": "steam",
+      "src": "/assets/cards/snow-night-train/elements/steam.webp",
+      "box": [
+        292,
+        376,
+        459
+      ],
+      "lift": 0.017
+    },
+    {
+      "id": "watch",
+      "src": "/assets/cards/snow-night-train/elements/watch.webp",
+      "box": [
+        44,
+        190,
+        202
+      ],
+      "lift": 0.021
+    },
+    {
+      "id": "letter",
+      "src": "/assets/cards/snow-night-train/elements/letter.webp",
+      "box": [
+        71,
+        947,
+        311
+      ],
+      "lift": 0.025
+    },
+    {
+      "id": "north-star",
+      "src": "/assets/cards/snow-night-train/elements/north-star.webp",
+      "box": [
+        541,
+        144,
+        101
+      ],
+      "lift": 0.021
+    }
+  ]
+}

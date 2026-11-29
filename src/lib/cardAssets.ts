@@ -1,5 +1,8 @@
+import auroraLighthouse from "./cards/aurora-lighthouse.layers.json";
 import forestLetter from "./cards/forest-letter.layers.json";
 import giftAtelier from "./cards/gift-atelier.layers.json";
+import orangeChristmasEve from "./cards/orange-christmas-eve.layers.json";
+import snowNightTrain from "./cards/snow-night-train.layers.json";
 import snowTown from "./cards/snow-town.layers.json";
 import winterMoonlight from "./cards/winter-moonlight.layers.json";
 import { DEFAULT_TEMPLATE_ID } from "./templates";
@@ -181,6 +184,54 @@ const ACTIVE_CARD_ASSETS = {
     layers: layeredCover(snowTown),
     goldFoil: true,
     paperTooth: 2.2,
+  },
+  "snow-night-train": {
+    coverSrc: snowNightTrain.cover,
+    w: 940,
+    h: 1316,
+    relief: 3.2,
+    motifs: {
+      left: [{ src: "/assets/cards/snow-night-train/elements/letter.webp", at: [0.5, 0.44], width: 0.53 }],
+      insert: [{ src: "/assets/cards/snow-night-train/elements/north-star.webp", at: [0.5, 0.84], width: 0.14 }],
+      back: [{ src: "/assets/cards/snow-night-train/elements/north-star.webp", at: [0.5, 0.72], width: 0.14 }],
+    },
+    lifted: [],
+    glow: { at: [293, 727], color: 0xffd58d, scale: 0.20, flicker: false },
+    snowArea: [130, 140, 625, 650],
+    layers: layeredCover(snowNightTrain),
+    goldFoil: true,
+  },
+  "orange-christmas-eve": {
+    coverSrc: orangeChristmasEve.cover,
+    w: 940,
+    h: 1316,
+    relief: 3.2,
+    motifs: {
+      left: [{ src: "/assets/cards/orange-christmas-eve/elements/orange-blossom.webp", at: [0.5, 0.44], width: 0.41 }],
+      insert: [{ src: "/assets/cards/orange-christmas-eve/elements/orange-blossom.webp", at: [0.5, 0.84], width: 0.16 }],
+      back: [{ src: "/assets/cards/orange-christmas-eve/elements/orange-blossom.webp", at: [0.5, 0.72], width: 0.14 }],
+    },
+    lifted: [],
+    glow: { at: [376, 410], color: 0xffb858, scale: 0.19, flicker: true },
+    snowArea: [164, 133, 585, 416],
+    layers: layeredCover(orangeChristmasEve),
+    goldFoil: true,
+  },
+  "aurora-lighthouse": {
+    coverSrc: auroraLighthouse.cover,
+    w: 940,
+    h: 1316,
+    relief: 3.2,
+    motifs: {
+      left: [{ src: "/assets/cards/aurora-lighthouse/elements/seabird.webp", at: [0.5, 0.43], width: 0.46 }],
+      insert: [{ src: "/assets/cards/aurora-lighthouse/elements/frame-star.webp", at: [0.5, 0.84], width: 0.15 }],
+      back: [{ src: "/assets/cards/aurora-lighthouse/elements/shell.webp", at: [0.5, 0.72], width: 0.14 }],
+    },
+    lifted: [],
+    glow: { at: [343, 356], color: 0xffd58d, scale: 0.20, flicker: false },
+    snowArea: [190, 172, 558, 513],
+    layers: layeredCover(auroraLighthouse),
+    goldFoil: true,
   },
 } satisfies Record<ActiveTemplateId, CardAssetSpec>;
 
