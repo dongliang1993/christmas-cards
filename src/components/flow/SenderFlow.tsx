@@ -35,7 +35,7 @@ const STEPS: { id: Exclude<Step, "sent">; label: string }[] = [
 export function SenderFlow({ initialTemplate }: { initialTemplate: CardTemplateId }) {
   const [state, dispatch] = useReducer(editorReducer, undefined, () => createEditorState(createInitialDraft(initialTemplate)));
   const [step, setStep] = useState<Step>("make");
-  const [delivery, setDelivery] = useState<DeliveryChoice>({ kind: "christmas-eve" });
+  const [delivery, setDelivery] = useState<DeliveryChoice>({ kind: "now" });
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   /** What the wax was pressed over; editing the card voids it (spec §4 step 8). */

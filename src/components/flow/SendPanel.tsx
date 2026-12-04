@@ -23,11 +23,8 @@ interface Props {
 export function SendPanel({ recipientName, delivery, sending, error, onDelivery, onSend }: Props) {
   const today = new Date().toLocaleDateString("en-CA");
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col gap-5 p-6">
-      <div>
-        <h2 className="text-base font-semibold text-stone-900">寄给 {recipientName || "…"}</h2>
-        <p className="mt-1 text-xs text-stone-500">信封已经封好。选好什么时候送到，再寄出。</p>
-      </div>
+    <div className="mx-auto flex w-full flex-col gap-5 p-5">
+      <h2 className="text-base font-semibold text-stone-900">寄给 {recipientName || "…"}</h2>
       <fieldset>
         <legend className="mb-1.5 text-xs font-medium text-stone-600">什么时候送到</legend>
         <div className="flex flex-wrap gap-1.5">
@@ -46,7 +43,9 @@ export function SendPanel({ recipientName, delivery, sending, error, onDelivery,
         {delivery.kind === "date" && (
           <DeliveryDatePicker value={delivery.date} min={today} onChange={(date) => onDelivery({ kind: "date", date })} />
         )}
-        <p className="mt-1.5 text-[11px] text-stone-400">在你所在时区的当天 0 点送达；送达前，朋友只能看到一封在路上的信。</p>
+        <p className="mt-1.5 text-[11px] text-stone-400">
+          {delivery.kind === "now" ? "寄出后，朋友打开链接就能看到。" : "在你所在时区的当天 0 点送达；送达前，朋友只能看到一封在路上的信。"}
+        </p>
       </fieldset>
       {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-600" role="alert">{error}</p>}
       <button
