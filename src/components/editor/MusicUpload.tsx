@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Music, Pause, Play, X } from "lucide-react";
-import { AUDIO_UPLOAD_ACCEPT } from "@/lib/audioUploadAccept";
+import { AUDIO_UPLOAD_ACCEPT, MAX_UPLOAD_BYTES, MAX_UPLOAD_MB, UPLOAD_TOO_BIG } from "@/lib/audioUploadAccept";
 
 interface MusicUploadProps {
   audioName: string | null;
@@ -23,6 +23,11 @@ export function MusicUpload({ audioName, audioUrl, onChange }: MusicUploadProps)
   };
 
   const upload = async (file: File) => {
+    // Say so at once, rather than after sending the whole file.
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setError(UPLOAD_TOO_BIG);
+      return;
+    }
     stop();
     setUploading(true);
     setError(null);
@@ -100,7 +105,7 @@ export function MusicUpload({ audioName, audioUrl, onChange }: MusicUploadProps)
 
   return (
     <div className="space-y-1.5">
-      <p className="text-[11px] text-stone-400">MP3、WAV、M4A 等，15MB 以内。朋友打开信后可以播放。</p>
+      <p className="text-[11px] text-stone-400">MP3、WAV、M4A 等，{MAX_UPLOAD_MB}MB 以内。朋友打开信后可以播放。</p>
       {picker("选择一个音频文件")}
       {error && (
         <p className="text-[11px] text-red-600">

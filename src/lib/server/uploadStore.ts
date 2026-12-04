@@ -1,9 +1,7 @@
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { nanoid } from "nanoid";
-
-/** Same cap as before the move to R2. */
-export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+import { MAX_UPLOAD_BYTES, UPLOAD_TOO_BIG } from "@/lib/audioUploadAccept";
 
 const TYPES: Record<string, string> = {
   mp3: "audio/mpeg",
@@ -48,7 +46,7 @@ export function validateUpload(
   sniffed: string | null = null,
 ): UploadCheck {
   if (file.size === 0) return { ok: false, error: "文件是空的" };
-  if (file.size > MAX_UPLOAD_BYTES) return { ok: false, error: "音频不能超过 15 MB" };
+  if (file.size > MAX_UPLOAD_BYTES) return { ok: false, error: UPLOAD_TOO_BIG };
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
   const byExt = TYPES[ext];
   if (!byExt) return { ok: false, error: "只支持 mp3、m4a、aac、wav、ogg、webm、flac 音频" };
@@ -126,7 +124,7 @@ export interface R2Like {
   ): Promise<{ size: number; arrayBuffer(): Promise<ArrayBuffer>; httpMetadata?: { contentType?: string } } | null>;
 }
 
-/** R2 reads only the requested span, so a 2-byte probe of a 15 MB song costs 2 bytes. */
+/** R2 reads only the requested span, so a 2-byte probe of a 10 MB song costs 2 bytes. */
 export function createR2UploadStore(bucket: R2Like): UploadStore {
   return {
     async put(key, data, contentType) {

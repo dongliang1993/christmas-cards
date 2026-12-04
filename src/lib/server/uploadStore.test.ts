@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { LETTERS_SCHEMA_SQL } from "@/lib/letter/repository";
-import { createFsUploadStore, createR2UploadStore, isUploadKey, type R2Like, MAX_UPLOAD_BYTES, validateUpload } from "./uploadStore";
+import { createFsUploadStore, createR2UploadStore, isUploadKey, type R2Like, validateUpload } from "./uploadStore";
+import { MAX_UPLOAD_BYTES } from "@/lib/audioUploadAccept";
 
 describe("validateUpload", () => {
   it("accepts an mp3 and gives it a random key keeping the extension", () => {

@@ -1,12 +1,13 @@
+import { MAX_UPLOAD_BYTES, UPLOAD_TOO_BIG } from "@/lib/audioUploadAccept";
 import { SNIFF_BYTES, sniffAudioExtension } from "@/lib/server/audioFormat";
 import { fail, ok, toErrorResponse } from "@/lib/server/http";
-import { getUploadStore, MAX_UPLOAD_BYTES, validateUpload } from "@/lib/server/uploadStore";
+import { getUploadStore, validateUpload } from "@/lib/server/uploadStore";
 
 /** Audio for a letter (spec §10): validated, stored under a random key. */
 export async function POST(request: Request): Promise<Response> {
   try {
     const declared = Number(request.headers.get("content-length") ?? 0);
-    if (declared > MAX_UPLOAD_BYTES + 64 * 1024) return fail("音频不能超过 15 MB", 413);
+    if (declared > MAX_UPLOAD_BYTES + 64 * 1024) return fail(UPLOAD_TOO_BIG, 413);
     const form = await request.formData();
     const file = form.get("file");
     if (!(file instanceof File)) return fail("请选择一个音频文件", 400);
