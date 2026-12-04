@@ -12,6 +12,7 @@ import { playSwipe } from "@/lib/sfx";
 import { CARD_TEMPLATES, TEMPLATE_MAP } from "@/lib/templates";
 import type { CardTemplateId } from "@/lib/types";
 
+const AUTHOR_URL = "https://www.xiaohongshu.com/user/profile/61de2d460000000010009842";
 const TEMPLATE_IDS = CARD_TEMPLATES.map((t) => t.id);
 
 /**
@@ -86,7 +87,7 @@ export function Gallery() {
 
       <nav
         aria-label="挑选贺卡"
-        className="absolute inset-x-0 bottom-5 z-20 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] items-center gap-1.5 rounded-2xl border border-stone-200/80 bg-white/90 px-2.5 py-2 shadow-[0_10px_40px_rgba(0,0,0,0.08)] backdrop-blur-xl"
+        className="absolute inset-x-0 bottom-18 z-20 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] items-center gap-1.5 rounded-2xl border border-stone-200/80 bg-white/90 px-2.5 py-2 shadow-[0_10px_40px_rgba(0,0,0,0.08)] backdrop-blur-xl"
       >
         <div className="flex min-w-0 items-center gap-1 overflow-x-auto">
           {CARD_TEMPLATES.map((t) => (
@@ -125,6 +126,17 @@ export function Gallery() {
           <span className="whitespace-nowrap">制作贺卡</span>
         </Link>
       </nav>
+
+      <footer className="pointer-events-none absolute inset-x-0 bottom-9 z-20 flex justify-center">
+        <a
+          href={AUTHOR_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pointer-events-auto rounded-md px-2 py-1 text-xs text-stone-500 underline-offset-4 transition-colors hover:text-stone-900 hover:underline"
+        >
+          Made By Leon@xiaohongshu
+        </a>
+      </footer>
     </main>
   );
 }
