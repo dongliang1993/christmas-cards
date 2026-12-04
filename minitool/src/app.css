@@ -1,0 +1,41 @@
+@import "tailwindcss" source(none);
+@source "../../src/components";
+@source "../src";
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #fbfaf9;
+  color: #1a1816;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Below the status bar and the container's capsule (windowInfo.ts). */
+.minitool-page {
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+  padding-top: var(--content-top, env(safe-area-inset-top));
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Controls floating over a full-bleed 3D scene, under the capsule. */
+.minitool-float {
+  top: 12px;
+  top: calc(var(--content-top, env(safe-area-inset-top)) + 8px);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

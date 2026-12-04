@@ -28,6 +28,7 @@ __pycache__/
 
 # Ryugi scratch (workspaces are recreated per spec)
 .ryugi/
+.artideck/
 
 # Env files (template lives in .env.example)
 .env*
@@ -40,3 +41,6 @@ wrangler.jsonc
 # Cloudflare build output
 .open-next/
 .wrangler/
+
+# Mini-tool build (node minitool/build/package.mjs)
+/out-minitool/

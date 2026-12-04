@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>圣诞信 · 3D 纸雕贺卡</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: #fbfaf9; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-user-select: none; user-select: none;
+    }
+    .site-loading {
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9999;
+      display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center;
+      background: #fbfaf9; opacity: 1; visibility: visible;
+      transition: opacity 480ms ease, visibility 480ms ease;
+    }
+    .site-loading.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loading-inner { display: flex; flex-direction: column; align-items: center; padding: 28px; text-align: center; }
+    .loading-card { width: 240px; max-width: 70vw; height: auto; display: block; }
+    .loading-brand { margin: 8px 0 6px; font: 600 22px/1.3 "Songti SC", "STSong", Georgia, serif; color: #1a1816; letter-spacing: 0.08em; }
+    .loading-message { margin: 0; font: 400 13px/1.8 -apple-system, "PingFang SC", sans-serif; color: #7a736b; }
+    .loading-dots { display: flex; margin-top: 20px; }
+    .loading-dots i { display: block; width: 4px; height: 4px; margin: 0 3.5px; background: #b9a58c; border-radius: 50%; animation: loading-pulse 1.35s ease-in-out infinite; }
+    .loading-dots i:nth-child(2) { animation-delay: 0.18s; }
+    .loading-dots i:nth-child(3) { animation-delay: 0.36s; }
+    .is-fallback .loading-dots { display: none; }
+    @keyframes loading-pulse { 0%, 70%, 100% { opacity: 0.28; transform: scale(0.8); } 35% { opacity: 1; transform: scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { .site-loading { transition: none; } .loading-dots i { animation: none; } }
+  </style>
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <div id="site-loading" class="site-loading" role="status" aria-live="polite">
+    <div class="loading-inner">
+      <img class="loading-card" src="./assets/brand/loading.svg" alt="" width="320" height="240" />
+      <h1 class="loading-brand">圣诞信</h1>
+      <p class="loading-message" id="boot-note">挑一张纸雕卡，写下祝福，封上火漆</p>
+      <div class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div id="app"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
