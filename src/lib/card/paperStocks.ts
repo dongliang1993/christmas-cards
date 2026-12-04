@@ -27,7 +27,7 @@ const SPECKS = "<circle cx='4' cy='6' r='0.7' fill='%23000' opacity='0.18'/><cir
 export const PAPER_STOCKS: Record<PaperStock, PaperPreset> = {
   "cold-press": { label: "冷压水彩纸", tint: "#ffffff", swatch: "#f4f0ea", grain: grain(SPECKS, "none"), roughness: 0.86, iridescence: 0, tooth: 0.9 },
   kraft: { label: "牛皮纸", tint: "#b79d82", swatch: "#c4a98a", grain: grain(SPECKS, "none"), roughness: 0.92, iridescence: 0, tooth: 1.25 },
-  pearl: { label: "珠光卡纸", tint: "#fbf6f8", swatch: "#f7eef2", grain: grain("<rect x='0' y='12' width='28' height='1' fill='%23fff' opacity='0.7'/>", "none"), roughness: 0.5, iridescence: 0.55, tooth: 0.45 },
+  pearl: { label: "珠光卡纸", tint: "#fbf6f8", swatch: "#f7eef2", grain: grain("<rect x='0' y='12' width='28' height='1' fill='#fff' opacity='0.7'/>", "none"), roughness: 0.5, iridescence: 0.55, tooth: 0.45 },
 };
 
 const TINT_KEY = "paperTint";
