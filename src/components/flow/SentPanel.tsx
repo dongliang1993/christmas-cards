@@ -5,6 +5,7 @@ import { Check, Copy, Inbox, Share2 } from "lucide-react";
 import { Toast, useToast } from "@/components/Toast";
 import { track } from "@/lib/analytics/track";
 import { copyText } from "@/lib/client/clipboard";
+import { LetterQrCode } from "./LetterQrCode";
 
 interface Props {
   letterUrl: string;
@@ -68,6 +69,7 @@ export function SentPanel(props: Props) {
           </button>
         )}
       </div>
+      <LetterQrCode url={props.letterUrl} recipientName={props.recipientName} />
       <div className="rounded-xl bg-amber-50 px-3 py-2.5 text-xs leading-relaxed text-amber-900">
         <div className="mb-1 flex items-center gap-1.5 font-medium">
           <Inbox className="h-3.5 w-3.5" /> 你的寄件箱

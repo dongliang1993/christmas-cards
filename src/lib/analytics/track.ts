@@ -11,6 +11,7 @@ export type AnalyticsEvent =
   | "letter_sent" // a letter was sealed and sent
   | "link_copied" // the sender copied the letter link
   | "link_shared" // the sender used the system share sheet
+  | "qr_saved" // the sender saved or shared the letter's QR code
   | "letter_opened" // the recipient opened their letter
   | "leave" // the page was hidden or closed, with the seconds it was on screen
   | Milestone["event"]; // on screen this long (engagement.ts)

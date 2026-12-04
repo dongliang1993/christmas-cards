@@ -9,7 +9,14 @@
     "type": "git",
     "url": "https://github.com/dongliang1993/christmas-cards.git"
   },
-  "keywords": ["christmas", "card", "3d", "three.js", "next.js", "cloudflare-workers"],
+  "keywords": [
+    "christmas",
+    "card",
+    "3d",
+    "three.js",
+    "next.js",
+    "cloudflare-workers"
+  ],
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
@@ -29,6 +36,7 @@
     "lucide-react": "^0.468.0",
     "nanoid": "^5.0.9",
     "next": "^15.1.6",
+    "qrcode": "1.5.4",
     "react": "^19.0.0",
     "react-day-picker": "9.4.4",
     "react-dom": "^19.0.0",
@@ -39,6 +47,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "^22.10.0",
+    "@types/qrcode": "1.5.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.172.0",
