@@ -2,14 +2,8 @@
 export const PAGES = ["cover", "inside"] as const;
 export type PageId = (typeof PAGES)[number];
 
-const LABELS: Record<PageId, string> = { cover: "封面", inside: "内页" };
-
-export function pageLabel(page: PageId): string {
-  return `${LABELS[page]} · ${PAGES.indexOf(page) + 1}/${PAGES.length}`;
-}
-
 export const ZOOM_MIN = 0.6;
-export const ZOOM_MAX = 2;
+export const ZOOM_MAX = 3;
 const ZOOM_STEP = 0.2;
 
 export function clampZoom(z: number): number {

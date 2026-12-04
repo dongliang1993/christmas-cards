@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createEditorState, createInitialDraft, editorReducer, type EditorAction, type EditorState } from "./editorState";
-import { clampZoom, pageLabel, PAGES, stepZoom, ZOOM_MAX, ZOOM_MIN } from "./pages";
+import { clampZoom, PAGES, stepZoom, ZOOM_MAX, ZOOM_MIN } from "./pages";
 
 const run = (s: EditorState, ...a: EditorAction[]) => a.reduce(editorReducer, s);
 const fresh = () => createEditorState(createInitialDraft("winter-moonlight"));
@@ -53,11 +53,10 @@ describe("focusFace", () => {
 describe("pages and zoom", () => {
   it("has the cover then the inside spread", () => {
     expect(PAGES).toEqual(["cover", "inside"]);
-    expect(pageLabel("inside")).toBe("内页 · 2/2");
   });
 
   it("clamps zoom to its range", () => {
-    expect(clampZoom(3)).toBe(ZOOM_MAX);
+    expect(clampZoom(9)).toBe(ZOOM_MAX);
     expect(clampZoom(0.1)).toBe(ZOOM_MIN);
   });
 

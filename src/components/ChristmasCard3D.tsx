@@ -55,7 +55,8 @@ import {
   createStudioRenderer,
   SOFTBOX_POS,
 } from "@/lib/studio";
-import { fitStage, studioBackgroundColor, zoomedDistance, type StageFit } from "@/lib/cardStage";
+import { fitStage, studioBackgroundColor, zoomedDistance, type StageFit, type StageFrame } from "@/lib/cardStage";
+import type { CanvasView } from "@/lib/editor/view";
 import { createSnowfallCanvas } from "@/lib/cardTextures";
 import type { CardTemplateId } from "@/lib/types";
 
@@ -84,8 +85,15 @@ export interface ChristmasCard3DProps {
    * drives it); the pointer lamp still follows the pointer.
    */
   interactive?: boolean;
-  /** Editor zoom, 0.6–2 (camera moves closer); 1 is the fitted view. */
+  /** Moves the camera closer (0.6–2.6); 1 is the fitted view. */
   zoom?: number;
+  /** How much of the canvas the fitted card fills. Read once at mount. */
+  frame?: StageFrame;
+  /**
+   * Editor: magnify and shift the picture. Unlike `zoom` the camera stays
+   * where it is, so the perspective holds and an opening cover never meets it.
+   */
+  view?: CanvasView;
   /** Card stock for the inside pages and edges; omitted keeps the template's paper. */
   paper?: PaperStock;
   /** Editor access to picking and on-screen element corners. */
@@ -109,6 +117,8 @@ export interface ChristmasCard3DProps {
 
 /** The hand frames the closed card smaller than a lone card, to leave room for the fan. */
 const HAND_BACKOFF = 1.3;
+/** How fast the drawn canvas view closes in on the wanted one, per second. */
+const VIEW_FOLLOW = 24;
 /** One card step on screen, in card widths (handLayout STEP_NEAR), for drag tracking. */
 const HAND_STEP = 0.84;
 
@@ -293,6 +303,8 @@ export function ChristmasCard3D({
   interactive = true,
   paper,
   zoom = 1,
+  frame,
+  view,
   handleRef,
   hand,
   handFocus = false,
@@ -358,8 +370,9 @@ export function ChristmasCard3D({
   }, [templateId]);
   const interactiveRef = useRef(interactive);
   interactiveRef.current = interactive;
-  const viewRef = useRef({ zoom });
-  viewRef.current = { zoom };
+  const viewRef = useRef({ zoom, canvas: view });
+  viewRef.current = { zoom, canvas: view };
+  const frameRef = useRef(frame);
   const pickApiRef = useRef<CardHandle | null>(null);
   const paperMatsRef = useRef<THREE.MeshPhysicalMaterial[]>([]);
   useImperativeHandle(handleRef, () => ({
@@ -771,6 +784,15 @@ export function ChristmasCard3D({
 
     const onPointerDown = (e: PointerEvent) => {
       if (!interactiveRef.current) return;
+      if (ptr.down && viewRef.current.canvas) {
+        // A second finger: the canvas is being zoomed, so undo the turn the first one began.
+        ptr.down = false;
+        ptr.mode = "none";
+        stateRef.current.targetDragRotX = orbitBase.x;
+        stateRef.current.targetDragRotY = orbitBase.y;
+        delete renderer.domElement.dataset.grabbing;
+        return;
+      }
       handDeal = Boolean(rig) && !focusRef.current && stateRef.current.targetOpenProgress < 0.5;
       ptr.down = true;
       ptr.over = true;
@@ -960,14 +982,19 @@ export function ChristmasCard3D({
 
     // The gallery has a floating dock to clear; the editor's canvas does not, so centre it.
     const dockReserve = bareRef.current ? 0 : undefined;
-    let stage: StageFit = fitStage(CARD_W, CARD_H, CAMERA_FOV, width / height, dockReserve);
+    let stage: StageFit = fitStage(CARD_W, CARD_H, CAMERA_FOV, width / height, dockReserve, frameRef.current);
+    const canvasSize = { w: width, h: height };
+    /** The editor's view as drawn now: it eases to the one asked for. */
+    let shownView = viewRef.current.canvas;
 
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
       camera.aspect = w / h;
-      stage = fitStage(CARD_W, CARD_H, CAMERA_FOV, w / h, dockReserve);
+      canvasSize.w = w;
+      canvasSize.h = h;
+      stage = fitStage(CARD_W, CARD_H, CAMERA_FOV, w / h, dockReserve, frameRef.current);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       postfx?.setSize(w, h);
@@ -1210,6 +1237,19 @@ export function ChristmasCard3D({
         1 - Math.exp(-dt * 5.5),
       );
       camera.position.y = stage.camYPerZ * camera.position.z;
+      const wantedView = viewRef.current.canvas;
+      if (wantedView && shownView) {
+        // Quick enough to stay under the fingers, soft enough for the zoom buttons.
+        const k = 1 - Math.exp(-dt * VIEW_FOLLOW);
+        shownView = {
+          zoom: THREE.MathUtils.lerp(shownView.zoom, wantedView.zoom, k),
+          x: THREE.MathUtils.lerp(shownView.x, wantedView.x, k),
+          y: THREE.MathUtils.lerp(shownView.y, wantedView.y, k),
+        };
+        camera.zoom = shownView.zoom;
+        // Also updates the projection, which picking and the overlays read.
+        camera.setViewOffset(canvasSize.w, canvasSize.h, -shownView.x, -shownView.y, canvasSize.w, canvasSize.h);
+      }
 
       if (rig) {
         // The rest of the hand steps aside as the card slides open.

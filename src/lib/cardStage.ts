@@ -9,9 +9,16 @@ import * as THREE from "three";
 export const STUDIO_BG_HEX = "#fbfaf9";
 
 /** Fraction of the viewport the card may occupy (closed / open). */
-const FIT_HEIGHT = 0.62;
-const FIT_WIDTH_CLOSED = 0.7;
-const FIT_WIDTH_OPEN = 0.82;
+export interface StageFrame {
+  height: number;
+  widthClosed: number;
+  widthOpen: number;
+}
+
+const DEFAULT_FRAME: StageFrame = { height: 0.62, widthClosed: 0.7, widthOpen: 0.82 };
+
+/** The editor's canvas has its own space, with no floating dock, so the card fills more of it. */
+export const EDITOR_FRAME: StageFrame = { height: 0.806, widthClosed: 0.88, widthOpen: 0.94 };
 
 /** Vertical space reserved for the bottom dock, as a fraction of height. */
 const DOCK_RESERVE = 0.1;
@@ -76,16 +83,17 @@ export function fitStage(
   aspect: number,
   /** Room to leave for a bottom dock. The editor has none, so it centres the card. */
   dockReserve = DOCK_RESERVE,
+  frame: StageFrame = DEFAULT_FRAME,
 ): StageFit {
   const tanV = Math.tan(THREE.MathUtils.degToRad(fovDeg / 2));
   const tanH = tanV * aspect;
   const closedZ = Math.max(
-    distanceFor(cardH, FIT_HEIGHT, tanV),
-    distanceFor(cardW, FIT_WIDTH_CLOSED, tanH),
+    distanceFor(cardH, frame.height, tanV),
+    distanceFor(cardW, frame.widthClosed, tanH),
   );
   const openZ = Math.max(
-    distanceFor(cardH, FIT_HEIGHT, tanV),
-    distanceFor(cardW * 2, FIT_WIDTH_OPEN, tanH),
+    distanceFor(cardH, frame.height, tanV),
+    distanceFor(cardW * 2, frame.widthOpen, tanH),
   );
   // Lift the card centre by half the dock reserve, at any camera distance.
   const camYPerZ = -(dockReserve / 2) * 2 * tanV;
@@ -101,8 +109,7 @@ export function shadowFootprint(openAngle: number, cardW: number): { left: numbe
   return { left: Math.min(0, cardW * Math.cos(openAngle)), right: cardW };
 }
 
-/** Camera distance for a zoom factor (editor shows 60%–200% of its own fitted view). */
+/** Camera distance for a zoom factor. */
 export function zoomedDistance(distance: number, zoom: number): number {
-  // The editor's own 100% is 1.3× the gallery framing, so allow up to 2 × 1.3.
   return distance / Math.min(2.6, Math.max(0.6, zoom));
 }
