@@ -1,27 +1,25 @@
-export type CardTemplateId =
-  | "first-snow"
-  | "home-christmas"
-  | "sweet-dreams"
-  | "lantern-light"
-  | "winter-moonlight"
-  | "forest-letter"
-  | "gift-atelier"
-  | "snow-town";
+/** Retired covers still resolve when opening an older letter. */
+export const LEGACY_TEMPLATE_IDS = [
+  "first-snow",
+  "home-christmas",
+  "sweet-dreams",
+  "lantern-light",
+] as const;
 
-/**
- * Template ids still offered in the app (new letters pick from these).
- * The four legacy ids above stay in the union only so letters already
- * stored with them keep validating and rendering; their cover art was
- * retired from public/assets.
- */
+/** Templates available for new letters. */
 export const ACTIVE_TEMPLATE_IDS = [
   "winter-moonlight",
   "forest-letter",
   "gift-atelier",
   "snow-town",
+  "snow-night-train",
+  "orange-christmas-eve",
+  "aurora-lighthouse",
 ] as const;
 
+export const CARD_TEMPLATE_IDS = [...LEGACY_TEMPLATE_IDS, ...ACTIVE_TEMPLATE_IDS] as const;
 export type ActiveTemplateId = (typeof ACTIVE_TEMPLATE_IDS)[number];
+export type CardTemplateId = (typeof CARD_TEMPLATE_IDS)[number];
 
 export interface CardTemplate {
   id: CardTemplateId;

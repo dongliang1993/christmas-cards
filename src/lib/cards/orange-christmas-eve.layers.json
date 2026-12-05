@@ -1,0 +1,60 @@
+{
+  "base": "/assets/cards/orange-christmas-eve/cover-base.webp",
+  "cover": "/assets/cards/orange-christmas-eve/cover.webp",
+  "size": [
+    940,
+    1316
+  ],
+  "items": [
+    {
+      "id": "steam",
+      "src": "/assets/cards/orange-christmas-eve/elements/steam.webp",
+      "box": [
+        523,
+        247,
+        120
+      ],
+      "lift": 0.013
+    },
+    {
+      "id": "flame",
+      "src": "/assets/cards/orange-christmas-eve/elements/flame.webp",
+      "box": [
+        355,
+        371,
+        42
+      ],
+      "lift": 0.017
+    },
+    {
+      "id": "teacup",
+      "src": "/assets/cards/orange-christmas-eve/elements/teacup.webp",
+      "box": [
+        338,
+        538,
+        459
+      ],
+      "lift": 0.022
+    },
+    {
+      "id": "orange-slice",
+      "src": "/assets/cards/orange-christmas-eve/elements/orange-slice.webp",
+      "box": [
+        103,
+        648,
+        254
+      ],
+      "lift": 0.027
+    },
+    {
+      "id": "orange-blossom",
+      "src": "/assets/cards/orange-christmas-eve/elements/orange-blossom.webp",
+      "box": [
+        408,
+        1100,
+        125
+      ],
+      "lift": 0.023
+    }
+  ]
+}

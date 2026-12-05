@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CARD_TEMPLATE_IDS } from "../types";
 import {
   ENVELOPE_COLORS,
   LIMITS,
@@ -10,18 +11,6 @@ import {
   type CardElement,
 } from "./model";
 
-// Legacy ids stay valid so stored letters keep parsing; new letters pick
-// from CARD_TEMPLATES (the active four).
-const TEMPLATE_IDS = [
-  "first-snow",
-  "home-christmas",
-  "sweet-dreams",
-  "lantern-light",
-  "winter-moonlight",
-  "forest-letter",
-  "gift-atelier",
-  "snow-town",
-] as const;
 const FACES = ["inside-left", "inside-right"] as const;
 /** Covers the right page's margin around the sheet (about 0.1 of it each side). */
 const PAGE_MARGIN = 0.2;
@@ -75,7 +64,7 @@ const audioUrl = z
   .refine((v) => v.startsWith("/api/audio/") || v.startsWith("/uploads/"), "无效的音频路径");
 
 const draftShape = {
-  templateId: z.enum(TEMPLATE_IDS),
+  templateId: z.enum(CARD_TEMPLATE_IDS),
   paper: z.enum(PAPER_STOCK_IDS),
   envelopeColor: z.enum(ENVELOPE_COLORS),
   seal: sealSchema,

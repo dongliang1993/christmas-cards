@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "card": "snow-night-train",
+  "entries": [
+    {
+      "key": "/assets/cards/snow-night-train/cover.webp|1|1",
+      "name": "cover",
+      "normal": "cover-normal.webp",
+      "surface": "cover-surface.webp"
+    },
+    {
+      "key": "snow|snow-night-train",
+      "name": "snow-mask",
+      "src": "snow-mask.webp"
+    },
+    {
+      "key": "left-stickers|snow-night-train",
+      "name": "left",
+      "normal": "left-normal.webp",
+      "surface": "left-surface.webp"
+    },
+    {
+      "key": "sheet-stickers|snow-night-train",
+      "name": "sheet",
+      "normal": "sheet-normal.webp",
+      "surface": "sheet-surface.webp"
+    },
+    {
+      "key": "base|snow-night-train|1|1",
+      "name": "base",
+      "normal": "base-normal.webp",
+      "surface": "base-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/snow-night-train/elements/train.webp|862.5",
+      "name": "layer-train",
+      "normal": "layer-train-normal.webp",
+      "surface": "layer-train-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/snow-night-train/elements/steam.webp|688.5",
+      "name": "layer-steam",
+      "normal": "layer-steam-normal.webp",
+      "surface": "layer-steam-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/snow-night-train/elements/watch.webp|303",
+      "name": "layer-watch",
+      "normal": "layer-watch-normal.webp",
+      "surface": "layer-watch-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/snow-night-train/elements/letter.webp|466.5",
+      "name": "layer-letter",
+      "normal": "layer-letter-normal.webp",
+      "surface": "layer-letter-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/snow-night-train/elements/north-star.webp|151.5",
+      "name": "layer-north-star",
+      "normal": "layer-north-star-normal.webp",
+      "surface": "layer-north-star-surface.webp"
+    }
+  ]
+}

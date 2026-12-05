@@ -1,0 +1,60 @@
+{
+  "base": "/assets/cards/aurora-lighthouse/cover-base.webp",
+  "cover": "/assets/cards/aurora-lighthouse/cover.webp",
+  "size": [
+    940,
+    1316
+  ],
+  "items": [
+    {
+      "id": "lighthouse",
+      "src": "/assets/cards/aurora-lighthouse/elements/lighthouse.webp",
+      "box": [
+        208,
+        276,
+        196
+      ],
+      "lift": 0.014
+    },
+    {
+      "id": "seabird",
+      "src": "/assets/cards/aurora-lighthouse/elements/seabird.webp",
+      "box": [
+        98,
+        119,
+        234
+      ],
+      "lift": 0.025
+    },
+    {
+      "id": "shell",
+      "src": "/assets/cards/aurora-lighthouse/elements/shell.webp",
+      "box": [
+        644,
+        827,
+        118
+      ],
+      "lift": 0.026
+    },
+    {
+      "id": "frame-star",
+      "src": "/assets/cards/aurora-lighthouse/elements/frame-star.webp",
+      "box": [
+        742,
+        278,
+        76
+      ],
+      "lift": 0.022
+    },
+    {
+      "id": "compass",
+      "src": "/assets/cards/aurora-lighthouse/elements/compass.webp",
+      "box": [
+        403,
+        1085,
+        124
+      ],
+      "lift": 0.023
+    }
+  ]
+}

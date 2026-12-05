@@ -1,5 +1,5 @@
 import type { ActiveTemplateId, CardTemplate, CardTemplateId } from "./types";
-import { ACTIVE_TEMPLATE_IDS } from "./types";
+import { ACTIVE_TEMPLATE_IDS, LEGACY_TEMPLATE_IDS } from "./types";
 
 /** Templates still offered in the app; legacy covers were retired. */
 export const CARD_TEMPLATES: CardTemplate[] = [
@@ -39,6 +39,33 @@ export const CARD_TEMPLATES: CardTemplate[] = [
     insideTint: "#fbf8f2",
     defaultMessage: "From a little town under snow,\nmay warm lights find you\nwherever this winter goes.",
   },
+  {
+    id: "snow-night-train",
+    name: "雪夜列车",
+    subtitle: "",
+    accentColor: "#745069",
+    paperTint: "#e9e0ec",
+    insideTint: "#faf5fb",
+    defaultMessage: "愿这一程风雪之后，\n有灯等你，有人念你。\n圣诞快乐。",
+  },
+  {
+    id: "orange-christmas-eve",
+    name: "橘香平安夜",
+    subtitle: "",
+    accentColor: "#a14a2e",
+    paperTint: "#f4e1ca",
+    insideTint: "#fff7eb",
+    defaultMessage: "给你留了一杯热茶。\n愿这个平安夜，\n窗外有雪，心里有暖。",
+  },
+  {
+    id: "aurora-lighthouse",
+    name: "极光灯塔",
+    subtitle: "",
+    accentColor: "#21565e",
+    paperTint: "#dfeae7",
+    insideTint: "#f2f8f6",
+    defaultMessage: "愿漫长的冬夜里，\n总有一束光照着你的归途。\n圣诞快乐。",
+  },
 ];
 
 export const TEMPLATE_MAP: Record<CardTemplateId, CardTemplate> =
@@ -50,7 +77,7 @@ export const TEMPLATE_MAP: Record<CardTemplateId, CardTemplate> =
     // Legacy covers are retired: old letters still validate, they just
     // render with the default template's look.
     Object.fromEntries(
-      (["first-snow", "home-christmas", "sweet-dreams", "lantern-light"] as const).map((id) => [
+      LEGACY_TEMPLATE_IDS.map((id) => [
         id,
         CARD_TEMPLATES[0],
       ]),

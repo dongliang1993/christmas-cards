@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { CARD_TEMPLATE_IDS } from "../types";
 import { LIMITS, type CardElement, type Letter, type LetterDraft } from "./model";
 import { letterDraftSchema, sendLetterSchema } from "./schema";
 import { letterStatus, resolveDeliverAt, toPublicLetter } from "./delivery";
@@ -30,6 +31,11 @@ function draft(over: Partial<LetterDraft> = {}): LetterDraft {
 describe("letterDraftSchema", () => {
   it("accepts a well-formed draft", () => {
     expect(letterDraftSchema.safeParse(draft()).success).toBe(true);
+  });
+
+  it.each(CARD_TEMPLATE_IDS)("accepts %s in a send request", (templateId) => {
+    const result = sendLetterSchema.parse({ ...draft({ templateId }), deliverAt: "2026-12-23T16:00:00.000Z" });
+    expect(result.templateId).toBe(templateId);
   });
 
   it("rejects more than the sticker limit on one face", () => {

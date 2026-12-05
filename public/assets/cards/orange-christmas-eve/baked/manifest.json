@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "card": "orange-christmas-eve",
+  "entries": [
+    {
+      "key": "/assets/cards/orange-christmas-eve/cover.webp|1|1",
+      "name": "cover",
+      "normal": "cover-normal.webp",
+      "surface": "cover-surface.webp"
+    },
+    {
+      "key": "snow|orange-christmas-eve",
+      "name": "snow-mask",
+      "src": "snow-mask.webp"
+    },
+    {
+      "key": "left-stickers|orange-christmas-eve",
+      "name": "left",
+      "normal": "left-normal.webp",
+      "surface": "left-surface.webp"
+    },
+    {
+      "key": "sheet-stickers|orange-christmas-eve",
+      "name": "sheet",
+      "normal": "sheet-normal.webp",
+      "surface": "sheet-surface.webp"
+    },
+    {
+      "key": "base|orange-christmas-eve|1|1",
+      "name": "base",
+      "normal": "base-normal.webp",
+      "surface": "base-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/orange-christmas-eve/elements/steam.webp|180",
+      "name": "layer-steam",
+      "normal": "layer-steam-normal.webp",
+      "surface": "layer-steam-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/orange-christmas-eve/elements/flame.webp|63",
+      "name": "layer-flame",
+      "normal": "layer-flame-normal.webp",
+      "surface": "layer-flame-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/orange-christmas-eve/elements/teacup.webp|688.5",
+      "name": "layer-teacup",
+      "normal": "layer-teacup-normal.webp",
+      "surface": "layer-teacup-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/orange-christmas-eve/elements/orange-slice.webp|381",
+      "name": "layer-orange-slice",
+      "normal": "layer-orange-slice-normal.webp",
+      "surface": "layer-orange-slice-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/orange-christmas-eve/elements/orange-blossom.webp|187.5",
+      "name": "layer-orange-blossom",
+      "normal": "layer-orange-blossom-normal.webp",
+      "surface": "layer-orange-blossom-surface.webp"
+    }
+  ]
+}

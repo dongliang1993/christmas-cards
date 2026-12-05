@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "card": "aurora-lighthouse",
+  "entries": [
+    {
+      "key": "/assets/cards/aurora-lighthouse/cover.webp|1|1",
+      "name": "cover",
+      "normal": "cover-normal.webp",
+      "surface": "cover-surface.webp"
+    },
+    {
+      "key": "snow|aurora-lighthouse",
+      "name": "snow-mask",
+      "src": "snow-mask.webp"
+    },
+    {
+      "key": "left-stickers|aurora-lighthouse",
+      "name": "left",
+      "normal": "left-normal.webp",
+      "surface": "left-surface.webp"
+    },
+    {
+      "key": "sheet-stickers|aurora-lighthouse",
+      "name": "sheet",
+      "normal": "sheet-normal.webp",
+      "surface": "sheet-surface.webp"
+    },
+    {
+      "key": "base|aurora-lighthouse|1|1",
+      "name": "base",
+      "normal": "base-normal.webp",
+      "surface": "base-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/aurora-lighthouse/elements/lighthouse.webp|294",
+      "name": "layer-lighthouse",
+      "normal": "layer-lighthouse-normal.webp",
+      "surface": "layer-lighthouse-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/aurora-lighthouse/elements/seabird.webp|351",
+      "name": "layer-seabird",
+      "normal": "layer-seabird-normal.webp",
+      "surface": "layer-seabird-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/aurora-lighthouse/elements/shell.webp|177",
+      "name": "layer-shell",
+      "normal": "layer-shell-normal.webp",
+      "surface": "layer-shell-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/aurora-lighthouse/elements/frame-star.webp|114",
+      "name": "layer-frame-star",
+      "normal": "layer-frame-star-normal.webp",
+      "surface": "layer-frame-star-surface.webp"
+    },
+    {
+      "key": "layer|/assets/cards/aurora-lighthouse/elements/compass.webp|186",
+      "name": "layer-compass",
+      "normal": "layer-compass-normal.webp",
+      "surface": "layer-compass-surface.webp"
+    }
+  ]
+}

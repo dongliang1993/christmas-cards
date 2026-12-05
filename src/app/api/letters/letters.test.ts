@@ -1,7 +1,10 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { STICKER_IDS, type CardElement } from "@/lib/letter/model";
 import { createLetterRepository, LETTERS_SCHEMA_SQL } from "@/lib/letter/repository";
 import { openSqliteD1 } from "@/lib/letter/sqliteD1";
 import { setLetterRepositoryForTests } from "@/lib/server/letterStore";
+import { parseStickerManifest } from "@/lib/stickers/stickerManifest";
 import { POST as send } from "./route";
 import { GET as read } from "./[id]/route";
 import { POST as opened } from "./[id]/opened/route";
@@ -71,6 +74,33 @@ describe("POST /api/letters", () => {
     const json = await res.json();
     expect(json.data.id).toBeTruthy();
     expect(json.data.outboxId).toBeTruthy();
+  });
+
+  it("sends and reads every sticker offered by the editor", async () => {
+    const manifest: unknown = JSON.parse(readFileSync("public/assets/stickers/winter/manifest.json", "utf8"));
+    const { stickers } = parseStickerManifest(manifest);
+    expect(stickers.map(({ id }) => id)).toEqual(STICKER_IDS);
+    for (const { src } of stickers) {
+      expect(readFileSync(`public${src}`).subarray(8, 12).toString()).toBe("WEBP");
+    }
+    const elements: CardElement[] = stickers.map(({ id }, index) => ({
+      kind: "sticker",
+      stickerId: id,
+      face: index % 2 ? "inside-left" : "inside-right",
+      x: 0.5,
+      y: 0.5,
+      scale: 1,
+      rotation: 0,
+      z: index,
+    }));
+    const request = { ...body(new Date().toISOString()), elements };
+    const sent = await send(post(request));
+    expect(sent.status).toBe(201);
+    const { data } = (await sent.json()) as { data: { id: string } };
+    const received = await read(new Request("http://test"), ctx({ id: data.id }));
+    expect(received.status).toBe(200);
+    const payload = (await received.json()) as { data: { content: { elements: CardElement[] } } };
+    expect(payload.data.content.elements).toEqual(elements);
   });
 });
 
